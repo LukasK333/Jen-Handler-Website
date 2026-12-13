@@ -124,6 +124,15 @@
   margin-top: 0.15em;
 }
 
+.service-details {
+  margin-top: 1.6rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  color: var(--color-ink-soft);
+  font-size: var(--step--1);
+}
+
 /* Related pages / cross-linking module */
 .related-section {
   background: var(--color-paper);
