@@ -223,6 +223,8 @@ li.dropdown-open .nav-caret {
 }
 
 .mobile-panel .btn-primary {
+  display: flex;
+  align-items: center;
   margin-top: 1rem;
   width: 100%;
   justify-content: center;
