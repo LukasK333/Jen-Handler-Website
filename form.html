@@ -63,38 +63,42 @@
     </div>
 
     <form name="contactForm" id="contactForm"
-      action="https://docs.google.com/forms/d/e/1FAIpQLSfVlTPvY-DUpcFcyEicAPTPXidQ6v4yBjZK8MUY5FOFmaH7zw/formResponse"
-      method="POST"
-      target="contactSubmissionFrame">
+      action="https://formsubmit.co/jenhandler@gmail.com"
+      method="POST">
+      <input type="hidden" name="_subject" value="New consultation request from JenHandlerTherapy.com" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://jenhandlertherapy.com/formconfirmation.html" />
+      <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" style="display:none" />
+
       <div class="full-name">
         <div class="first-name">
           <h3>First Name (required)</h3>
-          <input type="text" name="entry.1578456713" id="entry.1578456713" required />
+          <input type="text" name="First Name" id="firstName" required />
         </div>
         <div class="last-name">
           <h3>Last Name (required)</h3>
-          <input type="text" name="entry.746562545" id="entry.746562545" required />
+          <input type="text" name="Last Name" id="lastName" required />
         </div>
       </div>
 
       <div class="email">
         <h3>Email (required)</h3>
-        <input type="email" name="entry.1603790202" id="entry.1603790202" required />
+        <input type="email" name="email" id="email" required />
       </div>
 
       <div class="subject">
         <h3>Subject</h3>
-        <input type="text" name="entry.1079109706" id="entry.1079109706" />
+        <input type="text" name="Subject" id="subject" />
       </div>
 
       <div class="message">
         <h3>Message (required)</h3>
-        <textarea class="userinput" name="entry.839447095" id="entry.839447095" required></textarea>
+        <textarea class="userinput" name="Message" id="message" required></textarea>
       </div>
 
       <div class="phone">
         <h3>Phone (required)</h3>
-        <input type="text" name="entry.1009769371" id="entry.1009769371" required />
+        <input type="text" name="Phone" id="phone" required />
       </div>
 
       <div class="g-recaptcha" data-sitekey="6LcS368qAAAAAKtTkzlzmNx7SNQDdvN6Ts45zRvg" data-callback="onRecaptchaSuccess"></div>
@@ -102,7 +106,6 @@
 
       <button type="submit">Submit</button>
     </form>
-    <iframe name="contactSubmissionFrame" title="Contact form submission" hidden></iframe>
   </div>
 
   <script src="js/main.js"></script>

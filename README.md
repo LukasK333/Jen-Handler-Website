@@ -21,7 +21,8 @@ Static HTML/CSS/JS site for Jen Handler, JD, LCSW (psychodynamic psychotherapy &
 
 ## Notes for whoever deploys this
 
-- Google Analytics tag (`G-NNLPGRBYXE`), the Google Form endpoint, and the reCAPTCHA site key are carried over unchanged from the previous site.
+- Google Analytics tag (`G-NNLPGRBYXE`) and the reCAPTCHA site key are carried over unchanged from the previous site.
+- The consultation form uses FormSubmit to email submissions to `jenhandler@gmail.com`. The first submission triggers a confirmation email for that address.
 - The Zencare and Psychology Today trust badges on the homepage are third-party embeds and require live internet access to render.
 - Replace the Google Maps embed on `contact.html` if the office address ever changes.
 - Old URL `indiv-and-couples-therapy.html` has been split into `individual-therapy.html` and `couples-therapy.html`. If the old URL has inbound links or search rankings, add a server-side 301 redirect (not possible via static HTML alone) to `individual-therapy.html`.

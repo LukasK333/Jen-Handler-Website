@@ -82,9 +82,7 @@ function onRecaptchaSuccess() {
 const form = document.querySelector('#contactForm');
 
 if (form) {
-  let submissionStarted = false;
   const submitButton = form.querySelector('button[type="submit"]');
-  const submissionFrame = document.querySelector('iframe[name="contactSubmissionFrame"]');
 
   form.addEventListener('submit', function (e) {
     const captchaResponse = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
@@ -103,18 +101,9 @@ if (form) {
       return;
     }
 
-    submissionStarted = true;
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = 'Sending...';
     }
   });
-
-  if (submissionFrame) {
-    submissionFrame.addEventListener('load', function () {
-      if (submissionStarted) {
-        window.location.href = 'formconfirmation.html';
-      }
-    });
-  }
 }
