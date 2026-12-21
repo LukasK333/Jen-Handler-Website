@@ -82,15 +82,18 @@ function onRecaptchaSuccess() {
 const form = document.querySelector('#contactForm');
 
 if (form) {
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  let submissionStarted = false;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submissionFrame = document.querySelector('iframe[name="contactSubmissionFrame"]');
 
+  form.addEventListener('submit', function (e) {
     const captchaResponse = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
     const recaptcha = document.querySelector('.g-recaptcha');
     const iframe = recaptcha ? recaptcha.querySelector('iframe') : null;
     const errorMessage = form.querySelector('.error-message');
 
     if (!captchaResponse || !captchaResponse.length) {
+      e.preventDefault();
       if (iframe) {
         iframe.style.border = '1px solid rgba(176, 72, 60, 0.85)';
       }
@@ -100,19 +103,18 @@ if (form) {
       return;
     }
 
-    const fd = new FormData(e.target);
-    const params = new URLSearchParams(fd);
-
-    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfVlTPvY-DUpcFcyEicAPTPXidQ6v4yBjZK8MUY5FOFmaH7zw/formResponse', {
-      method: 'POST',
-      body: params,
-      mode: 'no-cors'
-    })
-      .then(function () {
-        window.location.href = 'formconfirmation.html';
-      })
-      .catch(function (err) {
-        console.error('Form submission error:', err);
-      });
+    submissionStarted = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+    }
   });
+
+  if (submissionFrame) {
+    submissionFrame.addEventListener('load', function () {
+      if (submissionStarted) {
+        window.location.href = 'formconfirmation.html';
+      }
+    });
+  }
 }
