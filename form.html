@@ -62,7 +62,10 @@
       <p>Fill out the form below and I&rsquo;ll get back to you to schedule a free 15-minute consultation.</p>
     </div>
 
-    <form name="contactForm" id="contactForm" enctype="text/plain" action="#">
+    <form name="contactForm" id="contactForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfVlTPvY-DUpcFcyEicAPTPXidQ6v4yBjZK8MUY5FOFmaH7zw/formResponse"
+      method="POST"
+      target="contactSubmissionFrame">
       <div class="full-name">
         <div class="first-name">
           <h3>First Name (required)</h3>
@@ -99,6 +102,7 @@
 
       <button type="submit">Submit</button>
     </form>
+    <iframe name="contactSubmissionFrame" title="Contact form submission" hidden></iframe>
   </div>
 
   <script src="js/main.js"></script>
